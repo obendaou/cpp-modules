@@ -1,0 +1,18 @@
+#ifndef PONEBOOK_HPP
+# define PONEBOOK_HPP
+
+#include "Contact.hpp"
+
+class PhoneBook
+{
+	private:
+		int i;
+		Contact contacts[8];
+	public:
+		PhoneBook();
+		~PhoneBook();
+		void search();
+		void add();
+};
+
+#endif
