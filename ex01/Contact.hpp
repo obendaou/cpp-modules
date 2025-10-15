@@ -3,6 +3,8 @@
 
 #include <iostream>
 #include <string>
+#include <cstdlib>
+
 class Contact
 {
 	private:
@@ -20,9 +22,9 @@ class Contact
 		int SetNickName(std::string nickname);
 		std::string GetNickname();
 		int SetPhoneNumber(std::string phonenumber);
-		std::string_view GetPhoneNumber();
+		std::string GetPhoneNumber();
 		int SetDarkestSecret(std::string darkestsecret);
-		std::string_view GetDarkestSecret();
+		std::string GetDarkestSecret();
 };
 
 #endif

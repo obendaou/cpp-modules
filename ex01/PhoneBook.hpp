@@ -13,6 +13,8 @@ class PhoneBook
 		~PhoneBook();
 		void search();
 		void add();
+		void displaycontacts();
+		void displaycontactinfo(int index);
 };
 
 #endif

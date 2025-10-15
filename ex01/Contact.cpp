@@ -86,7 +86,7 @@ int Contact::SetPhoneNumber(std::string phonenumber)
 	return 1;
 }
 
-std::string_view Contact::GetPhoneNumber()
+std::string Contact::GetPhoneNumber()
 {
 	return (this->m_phonenumber);
 }
@@ -99,7 +99,7 @@ int Contact::SetDarkestSecret(std::string darkestsecret)
 	return 1;
 }
 
-std::string_view Contact::GetDarkestSecret()
+std::string Contact::GetDarkestSecret()
 {
 	return (this->m_darkestsecret);
 }
