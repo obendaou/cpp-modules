@@ -6,7 +6,7 @@
 class PhoneBook
 {
 	private:
-		int i;
+		int count;
 		Contact contacts[8];
 	public:
 		PhoneBook();

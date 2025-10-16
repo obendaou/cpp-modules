@@ -24,66 +24,61 @@ int	StringToInt(std::string string)
 
 void	PhoneBook::displaycontacts()
 {
-	if (!i)
-	{
-		std::cout << "PhoneBook is empty!\n";
-		return ;
-	}
-	std::cout << "---------------------------------------------\n";
+	std::cout << "+----------+----------+----------+----------+\n";
 	std::cout << "|  index   |first name|last name | nickname |\n";
-	std::cout << "---------------------------------------------\n";
-	for (int a = 0; a < i && a < 8; a++)
+	std::cout << "+----------+----------+----------+----------+\n";
+	for (int i = 0; i < count && i < 8; i++)
 	{
-		std::cout << "|    " << a << "     |";
-		if (contacts[a].GetFirstName().length() > 10)
+		std::cout << "|    " << i << "     |";
+		if (contacts[i].GetFirstName().length() > 10)
 		{
-			std::cout.write(contacts[a].GetFirstName().c_str(), 9);
+			std::cout.write(contacts[i].GetFirstName().c_str(), 9);
 			std::cout << '.';
 		}
 		else
 		{
-			for (int j = 0; j < (10 - (int)contacts[a].GetFirstName().length()) / 2; j++)
+			for (int j = 0; j < (10 - (int)contacts[i].GetFirstName().length()) / 2; j++)
 				std::cout << " ";
-			std::cout << this->contacts[a].GetFirstName();
-			for (int j = 0; j < 10 - (int)contacts[a].GetFirstName().length() - (10 - (int)this->contacts[a].GetFirstName().length()) / 2; j++)
+			std::cout << this->contacts[i].GetFirstName();
+			for (int j = 0; j < 10 - (int)contacts[i].GetFirstName().length() - (10 - (int)this->contacts[i].GetFirstName().length()) / 2; j++)
 				std::cout << " ";
 		}
 		std::cout << "|";
-		if (contacts[a].GetLastName().length() > 10)
+		if (contacts[i].GetLastName().length() > 10)
 		{
-			std::cout.write(contacts[a].GetLastName().c_str(), 9);
+			std::cout.write(contacts[i].GetLastName().c_str(), 9);
 			std::cout << '.';
 		}
 		else
 		{
-			for (int j = 0; j < (10 - (int)contacts[a].GetLastName().length()) / 2; j++)
+			for (int j = 0; j < (10 - (int)contacts[i].GetLastName().length()) / 2; j++)
 				std::cout << " ";
-			std::cout << contacts[a].GetLastName();
-			for (int j = 0; j < 10 - (int)contacts[a].GetLastName().length() - (10 - (int)contacts[a].GetLastName().length()) / 2; j++)
+			std::cout << contacts[i].GetLastName();
+			for (int j = 0; j < 10 - (int)contacts[i].GetLastName().length() - (10 - (int)contacts[i].GetLastName().length()) / 2; j++)
 				std::cout << " ";
 		}
 		std::cout << "|";
-		if (contacts[a].GetNickname().length() > 10)
+		if (contacts[i].GetNickname().length() > 10)
 		{
-			std::cout.write(contacts[a].GetNickname().c_str(), 9);
+			std::cout.write(contacts[i].GetNickname().c_str(), 9);
 			std::cout << '.';
 		}
 		else
 		{
-			for (int j = 0; j < (10 - (int)contacts[a].GetNickname().length()) / 2; j++)
+			for (int j = 0; j < (10 - (int)contacts[i].GetNickname().length()) / 2; j++)
 				std::cout << " ";
-			std::cout << contacts[a].GetNickname();
-			for (int j = 0; j < 10 - (int)contacts[a].GetNickname().length() - (10 - (int)contacts[a].GetNickname().length()) / 2; j++)
+			std::cout << contacts[i].GetNickname();
+			for (int j = 0; j < 10 - (int)contacts[i].GetNickname().length() - (10 - (int)contacts[i].GetNickname().length()) / 2; j++)
 				std::cout << " ";
 		}
 		std::cout << "|\n";
-		std::cout << "---------------------------------------------\n";
+		std::cout << "+----------+----------+----------+----------+\n";
 	}
 }
 
 void PhoneBook::displaycontactinfo(int index)
 {
-	if (index < 0 || index >= i || index >= 8)
+	if (index < 0 || index >= count || index >= 8)
 	{
 		std::cout << "Out of range index!\n";
 		return ;
@@ -97,11 +92,21 @@ void PhoneBook::displaycontactinfo(int index)
 
 void	PhoneBook::search()
 {
+	if (!count)
+	{
+		std::cout << "PhoneBook is empty!\n";
+		return ;
+	}
 	displaycontacts();
-	std::cout << "Inter the index ( 0 to " << this->i % 8 - 1 << " ): ";
+	std::cout << "Inter the index ( 0 to " << count % 8 - 1 << " ): ";
 	int	i;
 	std::string string;
 	std::getline(std::cin, string);
+	if (std::cin.eof())
+	{
+		std::cout << "\n";
+		return ;
+	}
 	int a = 0;
 	while (std::isspace(string[a]))
 		a++;
@@ -132,33 +137,64 @@ void PhoneBook::add()
 	do{
 		std::cout << "enter the first name: ";
 		std::getline(std::cin, string);
-	} while (!this->contacts[this->i % 8].SetFirstName(string));
+		if (std::cin.eof())
+		{
+			std::cout << "\n";
+			return ;
+		}
+	} while (!this->contacts[count % 8].SetFirstName(string));
 
 	do{
 		std::cout << "enter the last name: ";
 		std::getline(std::cin, string);
-	} while (!this->contacts[this->i % 8].SetLastName(string));
+		if (std::cin.eof())
+		{
+			std::cout << "\n";
+			return ;
+		}
+	} while (!this->contacts[count % 8].SetLastName(string));
 
 	do{
 		std::cout << "enter the nick name: ";
 		std::getline(std::cin, string);
-	} while (!this->contacts[this->i % 8].SetNickName(string));
+		if (std::cin.eof())
+		{
+			std::cout << "\n";
+			return ;
+		}
+	} while (!this->contacts[count % 8].SetNickName(string));
 
 	do{
 		std::cout << "enter the phone number: ";
 		std::getline(std::cin, string);
-	} while (!this->contacts[this->i % 8].SetPhoneNumber(string));
+		if (std::cin.eof())
+		{
+			std::cout << "\n";
+			return ;
+		}
+	} while (!this->contacts[count % 8].SetPhoneNumber(string));
 
 	do{
 		std::cout << "enter the darkest secret: ";
 		std::getline(std::cin, string);
-	} while(!this->contacts[this->i % 8].SetDarkestSecret(string));
-	this->i++;
+		if (std::cin.eof())
+		{
+			std::cout << "\n";
+			return ;
+		}
+	} while(!this->contacts[count % 8].SetDarkestSecret(string));
+	count++;
 }
 
-PhoneBook::PhoneBook() : i(0)
+PhoneBook::PhoneBook() : count(0)
 {
-	std::cout << "Welcome to My Awesome PhoneBook\n";
+	std::cout << "Welcome to My Awesome PhoneBook!\n";
+	std::cout << "+++++++++++++++++++++++++++++++++++++++\n";
+	std::cout << "|Here is a quick guide:               |\n";
+	std::cout << "|ADD: to add a new contact            |\n";
+	std::cout << "|SEARCH: to display a specific contact|\n";
+	std::cout << "|EXIT: to quit the program            |\n";
+	std::cout << "+++++++++++++++++++++++++++++++++++++++\n";
 }
 
 PhoneBook::~PhoneBook()

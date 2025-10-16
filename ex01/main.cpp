@@ -7,14 +7,21 @@ int main()
 	std::string string;
 	do
 	{
-		std::cout << "Enter a command :";
+		std::cout << "Enter a command (ADD, SEARCH, EXIT):";
 		std::getline(std::cin, string);
+		if (std::cin.eof())
+		{
+			std::cout << '\n';
+			return 1;
+		}
 		if (!string.compare("ADD"))
 			phonebook.add();
 		else if (!string.compare("SEARCH"))
 			phonebook.search();
 		else if (!string.compare("EXIT"))
 			return 0;
-	} while (1);
+		else
+			std::cout << "Wrong command.\n";
+	} while (!std::cin.eof());
 	return 1;
 }
