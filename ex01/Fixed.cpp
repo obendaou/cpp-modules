@@ -26,7 +26,7 @@ int Fixed::toInt(void)const
 
 float Fixed::toFloat(void)const
 {
-	return (float(fixed_point / (1 << bits)));
+	return ((float)this->fixed_point / (1 << bits));
 }
 
 Fixed::Fixed()
