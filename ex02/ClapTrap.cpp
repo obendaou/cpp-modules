@@ -49,21 +49,10 @@ void ClapTrap::beRepaired(unsigned int amount)
 		std::cout << "⚠️  ClapTrap " << name << " cannot repair itself! No energy points left.\n";
 		return;
 	}
-	if (hitPoints == 10)
-	{
-		std::cout << "✅ ClapTrap " << name << " is already at full health (10 hit points).\n";
-		return;
-	}
-	if (amount + hitPoints >= 10)
-	{
-		hitPoints = 10;
-		energyPoints--;
-		std::cout << "🔧 ClapTrap " << name << " repairs itself by " << amount
-				  << " hit points, fully restoring to 10 hit points! "
-				  << "(Energy: " << energyPoints << ")\n";
-		return;
-	}
-	hitPoints += amount;
+	if (amount >= UINT_MAX - hitPoints)
+		hitPoints = UINT_MAX;
+	else
+		hitPoints += amount;
 	energyPoints--;
 	std::cout << "🔧 ClapTrap " << name << " repairs itself by " << amount
 			  << " hit points. Current hit points: " << hitPoints
