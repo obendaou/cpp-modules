@@ -6,7 +6,7 @@
 
 class ClapTrap
 {
-	private:
+	protected:
 		std::string name;
 		unsigned int hitPoints;
 		unsigned int energyPoints;
@@ -22,16 +22,6 @@ class ClapTrap
 		void attack(const std::string &target);
 		void takeDamage(unsigned int amount);
 		void beRepaired(unsigned int amount);
-
-		std::string getName() const;
-		unsigned int getHitPoints() const;
-		unsigned int getEnergyPoints() const;
-		unsigned int getAttackDamage() const;
-
-		void setName(const std::string &newName);
-		void setHitPoints(unsigned int newHitPoints);
-		void setEnergyPoints(unsigned int newEnergyPoints);
-		void setAttackDamage(unsigned int newAttackDamage);
 };
 
-#endif
+#endif 
