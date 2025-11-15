@@ -2,13 +2,13 @@
 
 Ice::Ice() : AMateria("ice"){}
 
-Ice::Ice(Ice &other) : AMateria("ice"){}
+Ice::Ice(Ice &other) : AMateria(other.type){}
 
 Ice::~Ice(){}
 
 Ice &Ice::operator=(Ice &other)
 {
-	type = "ice";
+	type = other.type;
 	return *this;
 }
 
