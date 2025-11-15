@@ -7,7 +7,7 @@ class Character : public ICharacter
 {
 	private:
 		std::string name;
-		AMateria *slots;
+		AMateria *slots[4];
 		int count;
 	public:
 		Character();
