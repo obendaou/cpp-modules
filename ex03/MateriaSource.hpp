@@ -6,7 +6,7 @@
 class MateriaSource : public IMateriaSource
 {
 	private:
-		AMateria *materias;
+		AMateria *materias[4];
 		int count;
 	public:
 		~MateriaSource();
