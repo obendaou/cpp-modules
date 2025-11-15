@@ -10,8 +10,8 @@ class Ice : public AMateria
 		Ice(Ice &other);
 		Ice &operator=(Ice &other);
 		~Ice();
-		virtual AMateria *clone() const = 0;
-		virtual void use(ICharacter &target);
+		AMateria *clone() const;
+		void use(ICharacter &target);
 };
 
 
