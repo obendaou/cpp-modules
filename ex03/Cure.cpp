@@ -2,13 +2,13 @@
 
 Cure::Cure() : AMateria("cure"){}
 
-Cure::Cure(Cure &other) : AMateria("cure"){}
+Cure::Cure(Cure &other) : AMateria(other.type){}
 
 Cure::~Cure(){}
 
 Cure &Cure::operator=(Cure &other)
 {
-	type = "cure";
+	type = other.type;
 	return *this;
 }
 
