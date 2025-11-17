@@ -28,7 +28,7 @@ int Account::getNbWithdrawals()
 void Account::displayAccountsInfos()
 {
 	_displayTimestamp();
-	std::cout << " accounts:" << getNbAccounts() << ";total:" << getTotalAmount() << ";deposits:" << getNbDeposits() << ";withdrawals:" << getNbWithdrawals() << "\n" ;
+	std::cout << " accounts:" << getNbAccounts() << ";total:" << getTotalAmount() << ";deposits:" << getNbDeposits() << ";withdrawals:" << getNbWithdrawals() << "\n";
 }
 
 Account::Account(int initial_deposit)
@@ -51,12 +51,12 @@ Account::~Account()
 
 void Account::_displayTimestamp()
 {
-	time_t     now = time(0);
-    struct tm  tstruct;
-    char       buf[80];
-    tstruct = *localtime(&now);
-    strftime(buf, sizeof(buf), "[%Y%m%d_%H%M%S]", &tstruct);
-    std::cout << buf;
+	time_t now = std::time(0);
+	struct tm tstruct;
+	char buf[80];
+	tstruct = *std::localtime(&now);
+	std::strftime(buf, sizeof(buf), "[%Y%m%d_%H%M%S]", &tstruct);
+	std::cout << buf;
 }
 
 void Account::makeDeposit(int deposit)
@@ -87,12 +87,12 @@ bool Account::makeWithdrawal(int withdrawal)
 	return true;
 }
 
-int Account::checkAmount()const
+int Account::checkAmount() const
 {
 	return (_amount);
 }
 
-void Account::displayStatus()const
+void Account::displayStatus() const
 {
 	_displayTimestamp();
 	std::cout << " index:" << _accountIndex << ";amount:" << _amount << ";deposits:" << _nbDeposits << ";withdrawals:" << _nbWithdrawals << "\n";

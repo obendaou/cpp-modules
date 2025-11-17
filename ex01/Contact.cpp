@@ -103,3 +103,13 @@ std::string Contact::GetDarkestSecret()
 {
 	return (this->m_darkestsecret);
 }
+
+
+void Contact::displaycontactinfo()
+{
+	std::cout << "First name: " << m_firstname << "\n";
+	std::cout << "Last name: " << m_lastname << "\n";
+	std::cout << "Nickname: " << m_nickname << "\n";
+	std::cout << "Phone number: " << m_phonenumber << "\n";
+	std::cout << "Darkest secret: " << m_darkestsecret << "\n";
+}

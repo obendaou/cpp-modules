@@ -2,6 +2,7 @@
 # define PONEBOOK_HPP
 
 #include "Contact.hpp"
+#include <iomanip>
 
 class PhoneBook
 {
@@ -14,7 +15,6 @@ class PhoneBook
 		void search();
 		void add();
 		void displaycontacts();
-		void displaycontactinfo(int index);
 };
 
 #endif

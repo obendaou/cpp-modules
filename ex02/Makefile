@@ -3,10 +3,11 @@ CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 NAME = prog
 SRCS = Account.cpp tests.cpp
 OBJS = $(SRCS:.cpp=.o)
+INCLUDES = Account.hpp
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
+$(NAME): $(OBJS) $(INCLUDES)
 	$(CXX) $(CXXFLAGS) -o $(NAME) $(OBJS)
 
 $OBJS: $(SRCS)

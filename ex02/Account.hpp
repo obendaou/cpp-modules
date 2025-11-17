@@ -15,7 +15,6 @@
 
 #include <iostream>
 #include <ctime>
-#include <time.h>
 
 // ************************************************************************** //
 //                               Account Class                                //

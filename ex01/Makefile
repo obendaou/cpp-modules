@@ -3,10 +3,11 @@ CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 NAME = PhoneBook
 SRCS = PhoneBook.cpp Contact.cpp main.cpp
 OBJS = $(SRCS:.cpp=.o)
+INCLUDES = Contact.hpp PhoneBook.hpp
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
+$(NAME): $(OBJS) $(INCLUDES)
 	$(CXX) $(CXXFLAGS) -o $(NAME) $(OBJS)
 
 $OBJS: $(SRCS)

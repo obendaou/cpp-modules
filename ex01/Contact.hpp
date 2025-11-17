@@ -25,6 +25,7 @@ class Contact
 		std::string GetPhoneNumber();
 		int SetDarkestSecret(std::string darkestsecret);
 		std::string GetDarkestSecret();
+		void displaycontactinfo();
 };
 
 #endif
