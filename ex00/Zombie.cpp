@@ -2,15 +2,12 @@
 
 void Zombie::announce()
 {
-	std::cout << m_name << ": BraiiiiiiinnnzzzZ...\n";
+	std::cout << name << ": BraiiiiiiinnnzzzZ...\n";
 }
 
-Zombie::Zombie(std::string name) : m_name {name}
-{
-
-}
+Zombie::Zombie(std::string name) : name(name){}
 
 Zombie::~Zombie()
 {
-	std::cout << m_name << ": has been destroyed\n";
+	std::cout << name << ": has been destroyed\n";
 }
