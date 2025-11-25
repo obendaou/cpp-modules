@@ -6,8 +6,7 @@
 class Harl
 {
 	private:
-		typedef void (Harl::*Funcptr)();
-		Funcptr	funcptr[4];
+		void (Harl::*Funcptr[4])();
 		std::string levels[4];
 		void debug( void );
 		void info( void );

@@ -13,7 +13,7 @@ int main(int ac, char **av)
 	Replace replacer(av[1], av[2], av[3]);
 	if (!replacer.process())
 	{
-		std::cerr << replacer.error() << std::endl;
+		std::cerr << replacer.error() << '\n';
 		return 1;
 	}
 

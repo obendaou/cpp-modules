@@ -57,11 +57,6 @@ void Harl::complain(const std::string& level)
 
 Harl::Harl()
 {
-    funcptr[0] = &Harl::debug;
-    funcptr[1] = &Harl::info;
-    funcptr[2] = &Harl::warning;
-    funcptr[3] = &Harl::error;
-
     levels[0] = "DEBUG";
     levels[1] = "INFO";
     levels[2] = "WARNING";

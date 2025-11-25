@@ -30,7 +30,7 @@ void Harl::complain(std::string level)
 	{
 		if (level == levels[i])
 		{
-			(this->*funcptr[i])();
+			(this->*Funcptr[i])();
 			return ;
 		}
 	}
@@ -38,10 +38,10 @@ void Harl::complain(std::string level)
 }
 
 Harl::Harl() {
-    funcptr[0] = &Harl::debug;
-    funcptr[1] = &Harl::info;
-    funcptr[2] = &Harl::warning;
-    funcptr[3] = &Harl::error;
+    Funcptr[0] = &Harl::debug;
+    Funcptr[1] = &Harl::info;
+    Funcptr[2] = &Harl::warning;
+    Funcptr[3] = &Harl::error;
 
     levels[0] = "DEBUG";
     levels[1] = "INFO";

@@ -1,21 +1,21 @@
-#ifndef REPLACE_HPP
-#define REPLACE_HPP
+#ifndef REPLACEHPP
+#define REPLACEHPP
 
 #include <string>
 
 class Replace
 {
 	private:
-		std::string _infile;
-		std::string _outfile;
-		std::string _s1;
-		std::string _s2;
+		std::string infile;
+		std::string outfile;
+		std::string s1;
+		std::string s2;
 		std::string _error;
 
 	public:
 		Replace(const std::string &infile, const std::string &s1, const std::string &s2);
 		bool process();
-		const std::string &error() const;
+		const std::string &error();
 };
 
-#endif // REPLACE_HPP
+#endif // REPLACEHPP
