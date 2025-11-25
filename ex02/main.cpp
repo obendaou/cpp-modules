@@ -11,5 +11,5 @@ int main()
 	std::cout << "The memory address held by stringREF: " << &stringREF << '\n';
 	std::cout << "The value of the string variable: " << string << '\n';
 	std::cout << "The value pointed to by stringPTR: " << *stringPTR << '\n';
-	std::cout << "The value pointed to by stringREF: " << stringREF << '\n'; 
+	std::cout << "The value pointed to by stringREF: " << stringREF << '\n';
 }

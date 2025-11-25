@@ -26,25 +26,26 @@ void Harl::error()
 
 void Harl::complain(std::string level)
 {
-	for (int i = 0; i < 4 ; i++)
+	for (int i = 0; i < 4; i++)
 	{
 		if (level == levels[i])
 		{
 			(this->*Funcptr[i])();
-			return ;
+			return;
 		}
 	}
 	std::cout << "incorrect level.\n";
 }
 
-Harl::Harl() {
-    Funcptr[0] = &Harl::debug;
-    Funcptr[1] = &Harl::info;
-    Funcptr[2] = &Harl::warning;
-    Funcptr[3] = &Harl::error;
+Harl::Harl()
+{
+	Funcptr[0] = &Harl::debug;
+	Funcptr[1] = &Harl::info;
+	Funcptr[2] = &Harl::warning;
+	Funcptr[3] = &Harl::error;
 
-    levels[0] = "DEBUG";
-    levels[1] = "INFO";
-    levels[2] = "WARNING";
-    levels[3] = "ERROR";
+	levels[0] = "DEBUG";
+	levels[1] = "INFO";
+	levels[2] = "WARNING";
+	levels[3] = "ERROR";
 }

@@ -4,7 +4,8 @@
 
 Replace::Replace(const std::string &infile, const std::string &s1, const std::string &s2)
 	: infile(infile), outfile(infile + ".replace"), s1(s1), s2(s2), _error()
-{}
+{
+}
 
 const std::string &Replace::error() { return _error; }
 
