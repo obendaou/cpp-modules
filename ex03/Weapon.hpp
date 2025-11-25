@@ -6,10 +6,10 @@
 class Weapon
 {
 	private:
-		std::string m_type;
+		std::string type;
 
 	public:
-		std::string& getType();
+		const std::string& getType();
 		void setType(std::string type);
 		Weapon(std::string type);
 };

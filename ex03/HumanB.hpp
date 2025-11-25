@@ -1,12 +1,17 @@
+#ifndef HUMANB_HPP
+#define HUMANB_HPP
+
 #include "Weapon.hpp"
 
 class HumanB
 {
 	private:
-		std::string m_name;
-		Weapon *m_weapon;
+		std::string name;
+		Weapon *weapon;
 	public:
 		HumanB(std::string name);
-		void setweapon(Weapon &Weapon);
+		void setWeapon(Weapon &Weapon);
 		void attack();
 };
+
+#endif

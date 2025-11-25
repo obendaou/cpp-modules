@@ -1,16 +1,13 @@
 #include "Weapon.hpp"
 
-std::string &Weapon::getType()
+const std::string &Weapon::getType()
 {
-	return m_type;
+	return type;
 }
 
 void Weapon::setType(std::string type)
 {
-	m_type = type;
+	this->type = type;
 }
 
-Weapon::Weapon(std::string type) : m_type(type)
-{
-
-}
+Weapon::Weapon(std::string type) : type(type){}
