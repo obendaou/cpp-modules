@@ -3,7 +3,7 @@
 
 void Zombie::setname(std::string name)
 {
-	name = name;
+	this->name = name;
 }
 
 void Zombie::announce()
