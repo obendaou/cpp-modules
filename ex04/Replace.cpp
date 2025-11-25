@@ -28,7 +28,7 @@ bool Replace::process()
 
 	if (s1.empty())
 	{
-		otf << inf.rdbuf() ;
+		otf << inf.rdbuf();
 		return true;
 	}
 
