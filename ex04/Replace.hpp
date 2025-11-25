@@ -18,4 +18,4 @@ class Replace
 		const std::string &error();
 };
 
-#endif // REPLACEHPP
+#endif
