@@ -11,11 +11,6 @@ const std::string &Replace::error() { return _error; }
 
 bool Replace::process()
 {
-	if (s1.empty())
-	{
-		_error = "Error: string to replace is empty";
-		return false;
-	}
 
 	std::ifstream inf(infile.c_str());
 	if (!inf)
@@ -29,6 +24,12 @@ bool Replace::process()
 	{
 		_error = "Error: " + outfile + " could not be opened for writing";
 		return false;
+	}
+
+	if (s1.empty())
+	{
+		otf << inf.rdbuf() ;
+		return true;
 	}
 
 	std::ostringstream ss;
