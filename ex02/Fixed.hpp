@@ -1,3 +1,6 @@
+#ifndef FIXED_HPP
+#define FIXED_HPP
+
 #include <cmath>
 #include <iostream>
 
@@ -10,6 +13,9 @@ class Fixed
 		Fixed();
 		Fixed(const int nb);
 		Fixed(const float nb);
+		Fixed(const Fixed &other);
+		Fixed &operator=(const Fixed &other);
+		~Fixed();
 		float toFloat(void)const;
 		int toInt(void)const;
 		int getFixedPoint()const;
@@ -33,4 +39,7 @@ class Fixed
 		static Fixed &max(Fixed &fixed1, Fixed &fixed2);
 		static const Fixed &max(const Fixed &fixed1, const Fixed &fixed2);
 };
+
 std::ostream &operator<<(std::ostream& out,const Fixed& fixed);
+
+#endif

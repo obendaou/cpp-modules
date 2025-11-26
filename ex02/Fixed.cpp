@@ -2,28 +2,45 @@
 
 std::ostream &operator<< (std::ostream& out, const Fixed& fixed)
 {
-	float nb;
-
-	nb = ((float)fixed.getFixedPoint() / ( 1 << fixed.getBits()));
-	out << nb;
+	out << ((float)fixed.getFixedPoint() / ( 1 << fixed.getBits()));
 	return (out);
 }
 
 Fixed::Fixed(const int nb)
 {
-	//std::cout << "hello you intered " << nb << " \n";
+	std::cout << "Int constructor called"<< std::endl;
 	fixed_point = nb << bits;
 }
 
 Fixed::Fixed(const float nb)
 {
-	std::cout << "hello you intered " << nb << " \n";
+	std::cout << "Float constructor called"<< std::endl;
 	fixed_point = roundf(nb * (1 << bits));
 }
 
-Fixed::Fixed()
+Fixed &Fixed::operator=(const Fixed &other)
 {
-	fixed_point = 0;
+	std::cout << "Copy assignment operator called" << std::endl;
+	if (this != &other)
+		fixed_point = other.fixed_point;
+	return (*this);
+}
+
+Fixed::Fixed() : fixed_point(0)
+{
+	std::cout << "Default constructor called"<< std::endl;
+}
+
+Fixed::Fixed(const Fixed &other)
+{
+	std::cout <<  "Copy constructor called"<< std::endl;
+	if (this != &other)
+		fixed_point = other.fixed_point;
+}
+
+Fixed::~Fixed()
+{
+	std::cout << "Destructor called"<< std::endl;
 }
 
 int Fixed::toInt(void)const
@@ -104,9 +121,10 @@ Fixed &Fixed::operator++()
 
 Fixed Fixed::operator++(int nb)
 {
-	Fixed tmp(fixed_point);
+	Fixed tmp(*this);
 
 	fixed_point++;
+	(void)nb;
 	return (tmp);
 }
 
@@ -118,9 +136,10 @@ Fixed &Fixed::operator--()
 
 Fixed Fixed::operator--(int nb)
 {
-	Fixed tmp(fixed_point);
+	Fixed tmp(*this);
 
 	fixed_point--;
+	(void)nb;
 	return (tmp);
 }
 

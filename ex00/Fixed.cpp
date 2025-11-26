@@ -1,23 +1,22 @@
 #include "Fixed.hpp"
 
-Fixed::Fixed()
+Fixed::Fixed() : n(0)
 {
 	std::cout << "Default constructor called\n";
-	n = 0;
 }
 
 Fixed::Fixed(const Fixed &other)
 {
 	std::cout <<  "Copy constructor called\n";
-	n = other.n;
+	if (this != &other)
+		n = other.n;
 }
 
 Fixed &Fixed::operator=(const Fixed &other)
 {
 	std::cout << "Copy assignment operator called\n";
-	if (this == &other)
-		return *this;
-	n = other.n;
+	if (this != &other)
+		n = other.n;
 	return (*this);
 }
 
