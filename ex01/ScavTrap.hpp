@@ -13,8 +13,7 @@ class ScavTrap : public ClapTrap
 		ScavTrap(const ScavTrap &copy);
 		ScavTrap &operator=(const ScavTrap &src);
 		~ScavTrap();
-
-		void guardGate();
+        void guardGate();
 };
 
 #endif

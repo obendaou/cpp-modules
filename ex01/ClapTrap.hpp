@@ -3,6 +3,7 @@
 
 #include <string>
 #include <iostream>
+#include <climits>
 
 class ClapTrap
 {
@@ -18,7 +19,6 @@ class ClapTrap
 		ClapTrap(const ClapTrap &copy);
 		ClapTrap &operator=(const ClapTrap &src);
 		~ClapTrap();
-
 		void attack(const std::string &target);
 		void takeDamage(unsigned int amount);
 		void beRepaired(unsigned int amount);
