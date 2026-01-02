@@ -64,12 +64,18 @@ Bureaucrat &Bureaucrat::operator=(const Bureaucrat &other)
 
 void Bureaucrat::signForm(Form &form)
 {
+	if (form.get_signed())
+	{
+		std::cout << name_ << " couldn’t sign " << form.get_name() << " because it is already signed." << std::endl;
+		return ;
+	}
 	try
 	{
 		form.beSigned(*this);
+		std::cout << name_ << " signed " << form.get_name() << ".\n";
 	}
 	catch (std::exception &e)
 	{
-		std::cout << name_ << " couldn’t sign " << form.get_name() << " because " << e.what() << std::endl;
+		std::cout << name_ << " couldn’t sign " << form.get_name() << " because " << e.what() << ".\n";
 	}
 }
