@@ -3,6 +3,9 @@
 
 #include <string>
 #include <iostream>
+#include "Bureaucrat.hpp"
+
+class Bureaucrat;
 
 class Form
 {
@@ -24,18 +27,20 @@ class Form
 			public:
 				const char *what() const throw();
 		};
+
 		Form();
 		Form(Form &other);
 		Form(std::string name, bool is_signed, int s_grade, int e_grade);
-		Form &operator=(Form &other);
 		~Form();
+		
+		Form &operator=(Form &other);
 
 		std::string get_name();
 		bool get_signed();
 		int get_sgrade();
 		int get_egrade();
 
-		void beSigned();
+		void beSigned(Bureaucrat &bureaucrat);
 };
 
 #endif
