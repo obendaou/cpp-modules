@@ -25,6 +25,8 @@ Bureaucrat::Bureaucrat(const Bureaucrat &other)
 {
 }
 
+Bureaucrat::Bureaucrat() : name_("default"), grade_(1) {}
+
 Bureaucrat::~Bureaucrat()
 {
 }
@@ -58,4 +60,16 @@ Bureaucrat &Bureaucrat::operator=(const Bureaucrat &other)
 	if (this != &other)
 		grade_ = other.grade_;
 	return (*this);
+}
+
+void Bureaucrat::signForm(Form &form)
+{
+	try
+	{
+		form.beSigned(*this);
+	}
+	catch (std::exception &e)
+	{
+		std::cout << name_ << " couldn’t sign " << form.get_name() << " because " << e.what() << std::endl;
+	}
 }

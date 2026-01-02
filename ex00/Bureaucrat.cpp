@@ -24,6 +24,7 @@ Bureaucrat::Bureaucrat(const Bureaucrat &other)
 	: name_(other.name_), grade_(other.grade_)
 {
 }
+Bureaucrat::Bureaucrat() : name_("default"), grade_(1) {}
 
 Bureaucrat::~Bureaucrat()
 {

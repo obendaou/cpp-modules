@@ -4,6 +4,9 @@
 #include <string>
 #include <exception>
 #include <iostream>
+#include "Form.hpp"
+
+class Form;
 
 class Bureaucrat
 {
@@ -26,6 +29,7 @@ class Bureaucrat
 
 		Bureaucrat(const std::string &name, int grade);
 		Bureaucrat(const Bureaucrat &other);
+		Bureaucrat();
 
 		Bureaucrat &operator=(const Bureaucrat &other);
 
@@ -36,6 +40,8 @@ class Bureaucrat
 
 		void increment();
 		void decrement();
+
+		void signForm(Form &form);
 };
 
 std::ostream &operator<<(std::ostream &os, const Bureaucrat &b);
