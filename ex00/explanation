@@ -1,0 +1,130 @@
+Line‑by‑Line Explanation
+
+Includes
+
+#include "ScalarConverter.hpp": pulls in the class declaration so the definitions here match the header.
+#include <cctype>: for std::isdigit and std::isprint used in literal checks.
+#include <cerrno>: for errno and ERANGE to detect numeric overflow in parsing.
+#include <cmath>: for std::isnan, std::isinf, and std::signbit.
+#include <cstdlib>: for std::strtold, the C++98 numeric parser.
+#include <iomanip>: for std::fixed and std::setprecision output formatting.
+#include <iostream>: for std::cout/std::endl output.
+#include <limits>: for numeric limits and special values (NaN/inf).
+#include <string>: for std::string.
+Type modeling
+
+enum LiteralType { ... }: defines all recognized literal categories so parsing can report a precise type.
+TYPE_CHAR: a 'c' literal.
+TYPE_INT: integer literal.
+TYPE_FLOAT: float literal with trailing f.
+TYPE_DOUBLE: double literal without f.
+TYPE_PSEUDO_FLOAT: nanf, +inff, -inff.
+TYPE_PSEUDO_DOUBLE: nan, +inf, -inf.
+TYPE_INVALID: parsing failed.
+struct ParseResult { LiteralType type; long double value; };: bundles the detected type with a numeric value stored in long double for maximum range/precision during conversion.
+Literal detection helpers
+
+bool isCharLiteral(const std::string &literal): detects 'c'.
+
+return literal.size() == 3 && literal[0] == '\'' && literal[literal.size() - 1] == '\'';: ensures exactly three characters and wrapped in single quotes; C++98 compatible (no front()/back()).
+
+bool isSignOrDigit(char c, size_t index): checks if a character is valid for an integer literal.
+
+if (index == 0 && (c == '+' || c == '-')) { return true; }: allows a leading sign.
+
+return std::isdigit(static_cast<unsigned char>(c)) != 0;: any other position must be a digit.
+
+bool isIntLiteral(const std::string &literal): checks that all characters form an integer.
+
+if (literal.empty()) { return false; }: empty string is invalid.
+
+for (...) { if (!isSignOrDigit(...)) return false; }: rejects anything that is not sign/digit in proper position.
+
+return true;: valid integer format.
+
+bool hasDecimalOrExponent(const std::string &literal): detects float/double formatting.
+
+return literal.find('.') != std::string::npos || ...: checks for . or e/E, meaning it is a floating‑point form.
+
+Numeric parsing
+
+bool parseNumeric(const std::string &literal, long double &valueOut): converts a string to long double.
+errno = 0;: clear error indicator before parse.
+char *endPtr = 0; const char *text = literal.c_str();: setup for strtold.
+long double value = std::strtold(text, &endPtr);: parse full string into a floating type.
+if (endPtr == text || *endPtr != '\0') return false;: reject if no digits or leftover junk.
+if (errno == ERANGE) return false;: reject if overflow/underflow occurred.
+valueOut = value; return true;: store valid parse.
+Main parser
+
+ParseResult parseLiteral(const std::string &literal): decides type and value.
+
+ParseResult result; result.type = TYPE_INVALID; result.value = 0.0L;: default to invalid and zero.
+
+if (isCharLiteral(literal)) { ... }: handle 'c'.
+
+result.type = TYPE_CHAR;: set type.
+result.value = static_cast<unsigned char>(literal[1]);: store character code.
+return result;: done.
+Pseudo‑literal checks (nan, +inf, -inf, nanf, +inff, -inff):
+
+Each block sets either TYPE_PSEUDO_DOUBLE or TYPE_PSEUDO_FLOAT.
+Uses std::numeric_limits<long double>::quiet_NaN() or infinity() to represent the value.
+if (literal.size() > 1 && literal[literal.size() - 1] == 'f') { ... }: float literal candidate.
+
+std::string numeric = literal.substr(0, literal.size() - 1);: strip trailing f.
+if (!hasDecimalOrExponent(numeric)) return result;: reject 42f (not allowed per spec).
+parseNumeric(numeric, value): parse; on success set TYPE_FLOAT and value.
+return result;: done.
+if (isIntLiteral(literal)) { ... }: integer candidate.
+
+parseNumeric(literal, value): parse as long double to catch ranges.
+result.type = TYPE_INT; result.value = value;: store; return.
+if (hasDecimalOrExponent(literal)) { ... }: double candidate.
+
+parseNumeric(literal, value): parse.
+result.type = TYPE_DOUBLE; result.value = value;: store.
+return result;: finalize, possibly still invalid.
+
+Printing conversions
+
+void printChar(long double value): prints char conversion or error.
+
+if (std::isnan(value) || std::isinf(value)): no sensible char for NaN/inf.
+minChar/maxChar from std::numeric_limits<char>: bounds for conversion.
+if (value < minChar || value > maxChar): out of range ⇒ impossible.
+char character = static_cast<char>(static_cast<int>(value));: explicit conversion chain.
+if (std::isprint(... ) == 0): non‑displayable ⇒ print message.
+std::cout << "char: '" << character << "'": displayable character.
+void printInt(long double value): prints int conversion or error.
+
+if (std::isnan(value) || std::isinf(value)): impossible.
+range check with std::numeric_limits<int>.
+int intValue = static_cast<int>(value);: explicit conversion.
+prints int: <value>.
+void printFloat(long double value): prints float conversion.
+
+prints prefix float: .
+handles nan and inf specially as nanf/+inff/-inff.
+float floatValue = static_cast<float>(value);: conversion.
+std::fixed << std::setprecision(1): output with one decimal digit.
+appends f.
+void printDouble(long double value): prints double conversion.
+
+prints prefix double: .
+handles NaN and infinity (nan, +inf, -inf).
+double doubleValue = static_cast<double>(value);: conversion.
+fixed with one decimal digit.
+ScalarConverter implementation
+
+ScalarConverter::ScalarConverter() {}: private default constructor to prevent instantiation.
+void ScalarConverter::convert(const std::string &literal): entry point required by the spec.
+ParseResult result = parseLiteral(literal);: detect type + parse.
+if (result.type == TYPE_INVALID) { ... }: if unknown, print impossible for all.
+Otherwise call printChar, printInt, printFloat, printDouble to show conversions.
+
+
+
+
+
+
