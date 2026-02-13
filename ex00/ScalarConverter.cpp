@@ -232,7 +232,8 @@ ScalarConverter::ScalarConverter() {}
 void ScalarConverter::convert(const std::string &literal)
 {
     ParseResult result = parseLiteral(literal);
-    if (result.type == TYPE_INVALID) {
+    if (result.type == TYPE_INVALID)
+	{
         std::cout << "char: impossible" << std::endl;
         std::cout << "int: impossible" << std::endl;
         std::cout << "float: impossible" << std::endl;
