@@ -2,10 +2,11 @@
 
 #include <string>
 
-class ScalarConverter {
-public:
-    static void convert(const std::string &literal);
+class ScalarConverter
+{
+	public:
+		static void convert(const std::string &literal);
 
-private:
-    ScalarConverter();
+	private:
+		ScalarConverter();
 };

@@ -2,8 +2,9 @@
 
 #include <string>
 
-struct Data {
-    int id;
-    std::string name;
-    double value;
+struct Data
+{
+	int id;
+	std::string name;
+	double value;
 };
