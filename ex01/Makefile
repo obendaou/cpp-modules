@@ -5,7 +5,7 @@ SRCS = main.cpp
 
 all: $(NAME)
 
-$(NAME): $(SRCS)
+$(NAME): $(SRCS) iter.hpp
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
 clean:
