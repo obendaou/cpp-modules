@@ -3,6 +3,7 @@
 
 
 #include <exception>
+#include <cstddef>
 #include <cstdlib>
 
 template <typename T>
@@ -23,7 +24,11 @@ class Array
 		};
 		Array() : Elements(new T[0]), Size(0) {}
 		Array(unsigned int n) : Elements(new T[n]), Size(n){}
-		Array(const Array &other) : Elements(new T[0]), Size(other.Size) {}
+		Array(const Array &other) : Elements(new T[other.Size]), Size(other.Size)
+		{
+			for (size_t i = 0; i < Size; ++i)
+				Elements[i] = other.Elements[i];
+		}
 		Array &operator=(const Array &other)
 		{
 			if (this != &other)
@@ -39,6 +44,13 @@ class Array
 		~Array() { delete[] Elements; }
 
 		T &operator[](size_t index)
+		{
+			if (index >= Size)
+				throw OutOfBoundsException();
+			return Elements[index];
+		}
+
+		const T &operator[](size_t index) const
 		{
 			if (index >= Size)
 				throw OutOfBoundsException();
