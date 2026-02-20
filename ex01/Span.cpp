@@ -1,5 +1,5 @@
 #include "Span.hpp"
-
+#include <iostream>
 const char *Span::NoSpanCanBeFoundException::what() const throw()
 {
 	return ("no span can be found");
@@ -26,31 +26,32 @@ Span::~Span(){}
 
 void Span::addNumber(int n)
 {
-	if (numbers.size() == N)
+	size_t size = numbers.size();
+	if (size == N)
 		throw(SpanIsFullException());
 	numbers.push_back(n);
+	std::cout << size << '\n';
 }
 
-int Span::shortestSpan()
+long Span::shortestSpan()
 {
 	if (numbers.size() < 2)
 		throw(NoSpanCanBeFoundException());
 	std::vector<int> v = numbers;
-	int min;
+	long min = -1;
 
-	std::sort(numbers.begin(), numbers.end());
-	min = 0;
+	std::sort(v.begin(), v.end());
 	for (size_t i = 0; i < v.size() - 1; i++)
 	{
-		if (v[i + 1] - v[i] < min)
-			min = v[i + 1] - v[i];
+		if (v[i + 1] - v[i] < min || min == -1)
+			min = static_cast<long>(v[i + 1]) - static_cast<long>(v[i]);
 	}
 	return (min);
 }
 
-int Span::longestSpan()
+long Span::longestSpan()
 {
 	if (numbers.size() < 2)
 		throw(NoSpanCanBeFoundException());
-	return (*std::max_element(numbers.begin(), numbers.end()) - *std::min_element(numbers.begin(), numbers.end()));
+	return (static_cast<long>(*std::max_element(numbers.begin(), numbers.end())) - static_cast<long>(*std::min_element(numbers.begin(), numbers.end())));
 }

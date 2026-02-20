@@ -22,8 +22,8 @@ class Span
 				const char *what() const throw();
 		};
 		void addNumber(int n);
-		int shortestSpan();
-		int longestSpan();
+		long shortestSpan();
+		long longestSpan();
 
 		Span(unsigned int N);
 		Span(const Span &other);
