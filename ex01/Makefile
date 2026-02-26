@@ -1,27 +1,24 @@
-NAME		=	Span
+NAME = span
+CXX = c++
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+SRC = main.cpp Span.cpp
+INC = Span.hpp
+OBJ = $(SRC:.cpp=.o)
 
-CXX			=	c++
+all: $(NAME)
 
-CXXFLAGS	=	-Wall -Wextra -Werror -std=c++98
+$(NAME): $(OBJ)
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
-SRC			=	main.cpp Span.cpp
-
-OBJ			=	$(SRC:.cpp=.o)
-
-all:		$(NAME)
-
-$(NAME):	$(OBJ)
-			$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
-
-%.o:		%.cpp
-			$(CXX) $(CXXFLAGS) -c $< -o $@
+%.o: %.cpp $(INC)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-			rm -f $(OBJ)
+	rm -f $(OBJ)
 
-fclean:		clean
-			rm -f $(NAME)
+fclean:	clean
+	rm -f $(NAME)
 
-re:			fclean all
+re:	fclean all
 
-.PHONY:		all clean fclean re
+.PHONY:	all clean fclean re

@@ -4,17 +4,17 @@
 #include <algorithm>
 #include <exception>
 
-class NoOccurrenceIsFound
+class NoOccurrenceIsFound : std::exception
 {
 	public:
-		virtual const char *what() const throw()
+		const char *what() const throw()
 		{
 			return ("no occurrence is found");
 		}
 };
 
 template <typename T>
-typename T::iterator easyfind(T& container, int value)
+typename T::iterator easyfind(T &container, int value)
 {
 	typename T::iterator it;
 

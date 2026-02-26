@@ -30,7 +30,6 @@ void Span::addNumber(int n)
 	if (size == N)
 		throw(SpanIsFullException());
 	numbers.push_back(n);
-	std::cout << size << '\n';
 }
 
 long Span::shortestSpan()

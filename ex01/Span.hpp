@@ -24,6 +24,14 @@ class Span
 		void addNumber(int n);
 		long shortestSpan();
 		long longestSpan();
+		template <typename IT>
+		void addNumber(IT begin, IT end)
+		{
+			if (std::distance(begin, end) + static_cast<int>(numbers.size()) > static_cast<int>(N))
+				throw(SpanIsFullException());
+			numbers.insert(numbers.end(), begin, end);
+		}
+
 
 		Span(unsigned int N);
 		Span(const Span &other);
