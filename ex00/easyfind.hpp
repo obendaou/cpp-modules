@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <exception>
 
-class NoOccurrenceIsFound : std::exception
+class NoOccurrenceIsFound : public std::exception
 {
 	public:
 		const char *what() const throw()
