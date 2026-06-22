@@ -17,13 +17,10 @@ int parseDate(const std::string &date)
 	int _day = ltm->tm_mday;
 	if (date.length() != 10 || date[4] != '-' || date[7] != '-')
 		return 1;
-	std::string syear = date.substr(0, 4);
-	std::string smonth = date.substr(5, 2);
-	std::string sday = date.substr(8, 2);
 	int year, month, day;
-	std::stringstream sy(syear);
-	std::stringstream sm(smonth);
-	std::stringstream sd(sday);
+	std::stringstream sy(date.substr(0, 4));
+	std::stringstream sm(date.substr(5, 2));
+	std::stringstream sd(date.substr(8, 2));
 	try
 	{
 		sy >> year;
@@ -45,9 +42,14 @@ int parseDate(const std::string &date)
 
 int main(int argc, char **argv)
 {
-	if (argc != 2)
+	if (argc < 2)
 	{
-		std::cerr << "Usage: " << argv[0] << " <input_file>" << std::endl;
+		std::cerr << "Error: could not open file." << std::endl;
+		return 1;
+	}
+	if (argc > 2)
+	{
+		std::cerr << "Error: too many arguments." << std::endl;
 		return 1;
 	}
 	DataBase db;
@@ -78,17 +80,7 @@ int main(int argc, char **argv)
 		std::string date;
 		size_t pos;
 		pos = line.find('|');
-		if (pos == std::string::npos)
-		{
-			std::cerr << "Error: bad input => " << line << std::endl;
-			continue;
-		}
-		if (pos == 0)
-		{
-			std::cerr << "Error: bad input => " << line << std::endl;
-			continue;
-		}
-		if (line[pos - 1] != ' ' || line[pos + 1] != ' ')
+		if (pos == std::string::npos || pos == 0 || line[pos - 1] != ' ' || line[pos + 1] != ' ')
 		{
 			std::cerr << "Error: bad input => " << line << std::endl;
 			continue;
@@ -96,7 +88,7 @@ int main(int argc, char **argv)
 		date = line.substr(0, pos - 1);
 		if (parseDate(date) != 0)
 		{
-			std::cerr << "Error: bad input => " << line << std::endl;
+			std::cerr << "Error: bad input => " << date << std::endl;
 			continue;
 		}
 		std::string value_str = line.substr(pos + 2);
@@ -109,7 +101,7 @@ int main(int argc, char **argv)
 		float value;
 		if (!(ss >> value))
 		{
-			std::cerr << "Error: bad input => " << line << std::endl;
+			std::cerr << "Error: bad input => " << value_str << std::endl;
 			continue;
 		}
 		if (value < 0)

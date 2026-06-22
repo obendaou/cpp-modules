@@ -45,20 +45,12 @@ void DataBase::parseDate(const std::string &date)
 	int _day = ltm->tm_mday;
 	if (date.length() != 10 || date[4] != '-' || date[7] != '-')
 		throw(InvalidDateException());
-	std::string syear = date.substr(0, 4);
-	std::string smonth = date.substr(5, 2);
-	std::string sday = date.substr(8, 2);
 	int year, month, day;
-	try
-	{
-		year = std::stoi(syear);
-		month = std::stoi(smonth);
-		day = std::stoi(sday);
-	}
-	catch (const std::exception &e)
-	{
+	std::stringstream sy(date.substr(0, 4));
+	std::stringstream sm(date.substr(5, 2));
+	std::stringstream sd(date.substr(8, 2));
+	if (!(sy >> year) || !(sm >> month) || !(sd >> day))
 		throw(InvalidDateException());
-	}
 	if (year < 2009 || year > _year)
 		throw(InvalidDateException());
 	if (month < 1 || month > 12 || (year == _year && month > _month))
@@ -77,6 +69,7 @@ float DataBase::parseExchangeRate(const std::string &exchange_rate_str)
 		throw(InvalidExchangeRateException());
 	return exchange_rate;
 }
+
 void DataBase::_loadData(const char *filename)
 {
 	std::ifstream file(filename);
