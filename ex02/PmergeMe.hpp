@@ -18,7 +18,5 @@ class PmergeMe
 	private:
 		std::vector<int> _vector;
 		std::deque<int> _deque;
-		void mergeInsertSortVector(std::vector<int> &vec, int left, int right);
-		void mergeInsertSortDeque(std::deque<int> &deq, int left, int right);
 };
 #endif

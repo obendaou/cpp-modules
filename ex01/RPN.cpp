@@ -64,13 +64,13 @@ void RPN::calculate(const std::string &expression)
 		}
 		else if (!std::isspace(expression[i]))
 		{
-			std::cerr << "Error: Invalid character in expression." << std::endl;
+			std::cerr << "Error" << std::endl;
 			return;
 		}
 	}
 	if (s.size() != 1)
 	{
-		std::cerr << "Error: Invalid expression." << std::endl;
+		std::cerr << "Error" << std::endl;
 		return;
 	}
 	std::cout << s.top() << std::endl;
