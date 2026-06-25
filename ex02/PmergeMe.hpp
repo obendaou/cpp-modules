@@ -18,5 +18,13 @@ class PmergeMe
 	private:
 		std::vector<int> _vector;
 		std::deque<int> _deque;
+		void fordJohnsonSortV();
+		void fordJohnsonSortDQ();
+		void fordJohnsonRecursive(std::vector<int> &indices);
+		void fordJohnsonRecursive(std::deque<int> &indices);
+		int binarySearchIndices(const std::vector<int> &main_chain, int target_idx, int end_pos);
+		int binarySearchIndices(const std::deque<int> &main_chain, int target_idx, int end_pos);
+	
+
 };
 #endif

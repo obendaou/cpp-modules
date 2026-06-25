@@ -26,15 +26,14 @@ std::vector<size_t> getJacobsthalSequence(size_t n)
 	return jacobsthal;
 }
 
-int binarySearchIndices(const std::vector<int> &main_chain, int target_idx,
-						int end_pos, const std::vector<int> &arr)
+int PmergeMe::binarySearchIndices(const std::vector<int> &main_chain, int target_idx, int end_pos)
 {
 	int left = 0, right = end_pos;
 	while (left < right)
 	{
 		int mid = left + (right - left) / 2;
 
-		if (arr[main_chain[mid]] < arr[target_idx])
+		if (_vector[main_chain[mid]] < _vector[target_idx])
 		{
 			left = mid + 1;
 		}
@@ -46,27 +45,27 @@ int binarySearchIndices(const std::vector<int> &main_chain, int target_idx,
 	return left;
 }
 
-void fordJohnsonRecursive(std::vector<int> &indices, const std::vector<int> &arr)
+void PmergeMe::fordJohnsonRecursive(std::vector<int> &indices)
 {
 	int n = indices.size();
 	if (n <= 1)
 		return;
 	std::vector<int> winners;
 	std::vector<int> losers;
-	std::vector<int> loser_of(arr.size(), -1);
+	std::vector<int> loser_of(_vector.size(), -1);
 	bool has_straggler = (n % 2 != 0);
 	int straggler = has_straggler ? indices.back() : -1;
 	for (int i = 0; i < n / 2; ++i)
 	{
 		int p1 = indices[2 * i];
 		int p2 = indices[2 * i + 1];
-		if (arr[p1] < arr[p2])
+		if (_vector[p1] < _vector[p2])
 			std::swap(p1, p2);
 		winners.push_back(p1);
 		losers.push_back(p2);
 		loser_of[p1] = p2;
 	}
-	fordJohnsonRecursive(winners, arr);
+	fordJohnsonRecursive(winners);
 	std::vector<int> main_chain = winners;
 	std::vector<int> pendulous;
 	for (size_t k = 0; k < winners.size(); ++k)
@@ -83,50 +82,49 @@ void fordJohnsonRecursive(std::vector<int> &indices, const std::vector<int> &arr
 			int paired_winner_idx = winners[j - 1];
 			std::vector<int>::iterator bound_it = std::find(main_chain.begin(), main_chain.end(), paired_winner_idx);
 			int search_space = std::distance(main_chain.begin(), bound_it);
-			int insert_pos = binarySearchIndices(main_chain, p_idx, search_space, arr);
+			int insert_pos = binarySearchIndices(main_chain, p_idx, search_space);
 			main_chain.insert(main_chain.begin() + insert_pos, p_idx);
 		}
 		last_jacob = current_jacob;
 	}
 	if (has_straggler)
 	{
-		int insert_pos = binarySearchIndices(main_chain, straggler, main_chain.size(), arr);
+		int insert_pos = binarySearchIndices(main_chain, straggler, main_chain.size());
 		main_chain.insert(main_chain.begin() + insert_pos, straggler);
 	}
 	indices = main_chain;
 }
 
-void fordJohnsonSort(std::vector<int> &arr)
+void PmergeMe::fordJohnsonSortV()
 {
-	if (arr.size() <= 1)
+	if (_vector.size() <= 1)
 		return;
 
-	std::vector<int> indices(arr.size());
+	std::vector<int> indices(_vector.size());
 	for (size_t i = 0; i < indices.size(); ++i)
 	{
 		indices[i] = i;
 	}
 
-	fordJohnsonRecursive(indices, arr);
+	fordJohnsonRecursive(indices);
 
-	std::vector<int> sorted_arr(arr.size());
+	std::vector<int> sorted_arr(_vector.size());
 	for (size_t i = 0; i < indices.size(); ++i)
 	{
-		sorted_arr[i] = arr[indices[i]];
+		sorted_arr[i] = _vector[indices[i]];
 	}
 
-	arr = sorted_arr;
+	_vector = sorted_arr;
 }
 
-int binarySearchIndices(const std::deque<int> &main_chain, int target_idx,
-						int end_pos, const std::deque<int> &arr)
+int PmergeMe::binarySearchIndices(const std::deque<int> &main_chain, int target_idx, int end_pos)
 {
 	int left = 0, right = end_pos;
 	while (left < right)
 	{
 		int mid = left + (right - left) / 2;
 
-		if (arr[main_chain[mid]] < arr[target_idx])
+		if (_deque[main_chain[mid]] < _deque[target_idx])
 		{
 			left = mid + 1;
 		}
@@ -138,27 +136,27 @@ int binarySearchIndices(const std::deque<int> &main_chain, int target_idx,
 	return left;
 }
 
-void fordJohnsonRecursive(std::deque<int> &indices, const std::deque<int> &arr)
+void PmergeMe::fordJohnsonRecursive(std::deque<int> &indices)
 {
 	int n = indices.size();
 	if (n <= 1)
 		return;
 	std::deque<int> winners;
 	std::deque<int> losers;
-	std::deque<int> loser_of(arr.size(), -1);
+	std::deque<int> loser_of(_deque.size(), -1);
 	bool has_straggler = (n % 2 != 0);
 	int straggler = has_straggler ? indices.back() : -1;
 	for (int i = 0; i < n / 2; ++i)
 	{
 		int p1 = indices[2 * i];
 		int p2 = indices[2 * i + 1];
-		if (arr[p1] < arr[p2])
+		if (_deque[p1] < _deque[p2])
 			std::swap(p1, p2);
 		winners.push_back(p1);
 		losers.push_back(p2);
 		loser_of[p1] = p2;
 	}
-	fordJohnsonRecursive(winners, arr);
+	fordJohnsonRecursive(winners);
 	std::deque<int> main_chain = winners;
 	std::deque<int> pendulous;
 	for (size_t k = 0; k < winners.size(); ++k)
@@ -175,39 +173,39 @@ void fordJohnsonRecursive(std::deque<int> &indices, const std::deque<int> &arr)
 			int paired_winner_idx = winners[j - 1];
 			std::deque<int>::iterator bound_it = std::find(main_chain.begin(), main_chain.end(), paired_winner_idx);
 			int search_space = std::distance(main_chain.begin(), bound_it);
-			int insert_pos = binarySearchIndices(main_chain, p_idx, search_space, arr);
+			int insert_pos = binarySearchIndices(main_chain, p_idx, search_space);
 			main_chain.insert(main_chain.begin() + insert_pos, p_idx);
 		}
 		last_jacob = current_jacob;
 	}
 	if (has_straggler)
 	{
-		int insert_pos = binarySearchIndices(main_chain, straggler, main_chain.size(), arr);
+		int insert_pos = binarySearchIndices(main_chain, straggler, main_chain.size());
 		main_chain.insert(main_chain.begin() + insert_pos, straggler);
 	}
 	indices = main_chain;
 }
 
-void fordJohnsonSort(std::deque<int> &arr)
+void PmergeMe::fordJohnsonSortDQ()
 {
-	if (arr.size() <= 1)
+	if (_deque.size() <= 1)
 		return;
 
-	std::deque<int> indices(arr.size());
+	std::deque<int> indices(_deque.size());
 	for (size_t i = 0; i < indices.size(); ++i)
 	{
 		indices[i] = i;
 	}
 
-	fordJohnsonRecursive(indices, arr);
+	fordJohnsonRecursive(indices);
 
-	std::deque<int> sorted_arr(arr.size());
+	std::deque<int> sorted_arr(_deque.size());
 	for (size_t i = 0; i < indices.size(); ++i)
 	{
-		sorted_arr[i] = arr[indices[i]];
+		sorted_arr[i] = _deque[indices[i]];
 	}
 
-	arr = sorted_arr;
+	_deque = sorted_arr;
 }
 
 void PmergeMe::sort(int argc, char **argv)
@@ -226,7 +224,7 @@ void PmergeMe::sort(int argc, char **argv)
 		num = static_cast<int>(val);
 		this->_vector.push_back(num);
 	}
-	fordJohnsonSort(this->_vector);
+	fordJohnsonSortV();
 	std::clock_t end = std::clock();
 	double vectorTime = double(end - start) / CLOCKS_PER_SEC * 1000;
 
@@ -244,7 +242,7 @@ void PmergeMe::sort(int argc, char **argv)
 		num = static_cast<int>(val);
 		this->_deque.push_back(num);
 	}
-	fordJohnsonSort(this->_deque);
+	fordJohnsonSortDQ();
 	end = std::clock();
 	double dequeTime = double(end - start) / CLOCKS_PER_SEC * 1000;
 
