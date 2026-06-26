@@ -32,15 +32,10 @@ int PmergeMe::binarySearchIndices(const std::vector<int> &main_chain, int target
 	while (left < right)
 	{
 		int mid = left + (right - left) / 2;
-
 		if (_vector[main_chain[mid]] < _vector[target_idx])
-		{
 			left = mid + 1;
-		}
 		else
-		{
 			right = mid;
-		}
 	}
 	return left;
 }
@@ -99,21 +94,13 @@ void PmergeMe::fordJohnsonSortV()
 {
 	if (_vector.size() <= 1)
 		return;
-
 	std::vector<int> indices(_vector.size());
 	for (size_t i = 0; i < indices.size(); ++i)
-	{
 		indices[i] = i;
-	}
-
 	fordJohnsonRecursive(indices);
-
 	std::vector<int> sorted_arr(_vector.size());
 	for (size_t i = 0; i < indices.size(); ++i)
-	{
 		sorted_arr[i] = _vector[indices[i]];
-	}
-
 	_vector = sorted_arr;
 }
 
@@ -123,15 +110,10 @@ int PmergeMe::binarySearchIndices(const std::deque<int> &main_chain, int target_
 	while (left < right)
 	{
 		int mid = left + (right - left) / 2;
-
 		if (_deque[main_chain[mid]] < _deque[target_idx])
-		{
 			left = mid + 1;
-		}
 		else
-		{
 			right = mid;
-		}
 	}
 	return left;
 }
@@ -190,21 +172,13 @@ void PmergeMe::fordJohnsonSortDQ()
 {
 	if (_deque.size() <= 1)
 		return;
-
 	std::deque<int> indices(_deque.size());
 	for (size_t i = 0; i < indices.size(); ++i)
-	{
 		indices[i] = i;
-	}
-
 	fordJohnsonRecursive(indices);
-
 	std::deque<int> sorted_arr(_deque.size());
 	for (size_t i = 0; i < indices.size(); ++i)
-	{
 		sorted_arr[i] = _deque[indices[i]];
-	}
-
 	_deque = sorted_arr;
 }
 
@@ -221,13 +195,17 @@ void PmergeMe::sort(int argc, char **argv)
 			std::cerr << "Error: Invalid input." << std::endl;
 			return;
 		}
+		if (val < 0 || val > std::numeric_limits<int>::max())
+		{
+			std::cerr << "Error: Input out of range." << std::endl;
+			return;
+		}
 		num = static_cast<int>(val);
 		this->_vector.push_back(num);
 	}
 	fordJohnsonSortV();
 	std::clock_t end = std::clock();
 	double vectorTime = double(end - start) / CLOCKS_PER_SEC * 1000;
-
 	start = std::clock();
 	for (int i = 1; i < argc; i++)
 	{
@@ -245,7 +223,6 @@ void PmergeMe::sort(int argc, char **argv)
 	fordJohnsonSortDQ();
 	end = std::clock();
 	double dequeTime = double(end - start) / CLOCKS_PER_SEC * 1000;
-
 	std::cout << "Before: ";
 	for (int i = 1; i < argc; i++)
 		std::cout << argv[i] << " ";
